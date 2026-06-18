@@ -159,16 +159,107 @@ class Board {
       return const MergeResult();
     }
 
-    grid[activeRow!][activeCol!] = activeValue!;
+    final lockRow = activeRow!;
+    final lockCol = activeCol!;
+    grid[lockRow][lockCol] = activeValue!;
     activeRow = null;
     activeCol = null;
     activeValue = null;
 
-    return resolveMerges();
+    return resolveMerges(anchorRow: lockRow, anchorCol: lockCol);
   }
 
-  /// Merge adjacent equal tiles horizontally and vertically, then gravity.
-  MergeResult resolveMerges() {
+  /// Merge adjacent equal tiles. With an anchor, chains absorb into the landing cell.
+  MergeResult resolveMerges({int? anchorRow, int? anchorCol}) {
+    if (anchorRow != null && anchorCol != null) {
+      return _resolveMergesFromAnchor(anchorRow, anchorCol);
+    }
+
+    return _resolveMergesGlobal();
+  }
+
+  MergeResult _resolveMergesFromAnchor(int anchorRow, int anchorCol) {
+    var totalMerges = 0;
+    var ar = anchorRow;
+    var ac = anchorCol;
+    var passes = 0;
+
+    while (passes < 32) {
+      passes++;
+      var chainChanged = false;
+
+      while (true) {
+        var stepChanged = false;
+
+        if (ar < rows - 1) {
+          final here = grid[ar][ac];
+          final below = grid[ar + 1][ac];
+          if (here != 0 && here == below) {
+            grid[ar + 1][ac] = here * 2;
+            grid[ar][ac] = 0;
+            ar++;
+            totalMerges++;
+            stepChanged = true;
+            chainChanged = true;
+          }
+        }
+
+        final value = grid[ar][ac];
+        if (value != 0) {
+          if (ac > 0 && grid[ar][ac - 1] == value) {
+            grid[ar][ac] = value * 2;
+            grid[ar][ac - 1] = 0;
+            totalMerges++;
+            stepChanged = true;
+            chainChanged = true;
+          } else if (ac < cols - 1 && grid[ar][ac + 1] == value) {
+            grid[ar][ac] = value * 2;
+            grid[ar][ac + 1] = 0;
+            totalMerges++;
+            stepChanged = true;
+            chainChanged = true;
+          }
+        }
+
+        if (!stepChanged) {
+          break;
+        }
+      }
+
+      final anchorValue = grid[ar][ac];
+      applyGravity();
+      if (anchorValue != 0) {
+        ar = _rowAfterGravity(ac, anchorValue, preferredRow: ar);
+      }
+
+      if (!chainChanged) {
+        break;
+      }
+    }
+
+    return MergeResult(
+      merges: totalMerges,
+      highestTile: highestTileOnBoard(),
+    );
+  }
+
+  int _rowAfterGravity(int col, int value, {required int preferredRow}) {
+    final positions = <int>[];
+    for (var r = 0; r < rows; r++) {
+      if (grid[r][col] == value) {
+        positions.add(r);
+      }
+    }
+    if (positions.isEmpty) {
+      return preferredRow.clamp(0, rows - 1);
+    }
+    if (positions.contains(preferredRow)) {
+      return preferredRow;
+    }
+    return positions.last;
+  }
+
+  MergeResult _resolveMergesGlobal() {
     var totalMerges = 0;
     var changed = true;
 
@@ -203,14 +294,10 @@ class Board {
       }
     }
 
-    var highest = 0;
-    for (var r = 0; r < rows; r++) {
-      for (var c = 0; c < cols; c++) {
-        highest = max(highest, grid[r][c]);
-      }
-    }
-
-    return MergeResult(merges: totalMerges, highestTile: highest);
+    return MergeResult(
+      merges: totalMerges,
+      highestTile: highestTileOnBoard(),
+    );
   }
 
   void applyGravity() {

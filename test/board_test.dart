@@ -80,6 +80,47 @@ void main() {
       expect(board.grid[7][2], 2);
       expect(board.hasActivePiece, isFalse);
     });
+
+    test('anchored merge keeps result at landing cell on the right', () {
+      final board = Board(cols: 5);
+      board.grid[7][0] = 2;
+
+      board.activeValue = 2;
+      board.activeRow = 7;
+      board.activeCol = 1;
+      board.lockActivePiece();
+
+      expect(board.grid[7][0], 0);
+      expect(board.grid[7][1], 4);
+    });
+
+    test('anchored merge keeps result at landing cell on the left', () {
+      final board = Board(cols: 5);
+      board.grid[7][1] = 2;
+
+      board.activeValue = 2;
+      board.activeRow = 7;
+      board.activeCol = 0;
+      board.lockActivePiece();
+
+      expect(board.grid[7][0], 4);
+      expect(board.grid[7][1], 0);
+    });
+
+    test('anchored merge chains into newly formed tile', () {
+      final board = Board(cols: 5);
+      board.grid[7][0] = 2;
+      board.grid[7][1] = 4;
+
+      board.activeValue = 2;
+      board.activeRow = 6;
+      board.activeCol = 0;
+      board.lockActivePiece();
+
+      expect(board.grid[7][0], 8);
+      expect(board.grid[7][1], 0);
+      expect(board.grid[6][0], 0);
+    });
   });
 
   group('GameState', () {

@@ -6,9 +6,9 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 class AdService {
   AdService({this.enabled = true});
 
-  static const testAppId = 'ca-app-pub-3940256099942544~3347511713';
-  static const rewardedUnitId = 'ca-app-pub-3940256099942544/5224354917';
-  static const interstitialUnitId = 'ca-app-pub-3940256099942544/1033173712';
+  static const testAppId = 'ca-app-pub-8285293294164778~6801263941';
+  static const rewardedUnitId = 'ca-app-pub-8285293294164778/5683623394';
+  static const interstitialUnitId = 'ca-app-pub-8285293294164778/8977101227';
 
   final bool enabled;
   RewardedAd? _rewardedAd;
