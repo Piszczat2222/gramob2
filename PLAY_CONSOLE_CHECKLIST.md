@@ -2,34 +2,48 @@
 
 ## Technical Release
 
-- Build Android App Bundle: `flutter build appbundle --release`.
-- Replace all AdMob test IDs in `lib/src/ad_service.dart` and `android/app/src/main/AndroidManifest.xml`.
-- Enable Play App Signing.
-- Use a private upload key and keep it out of the repository.
-- Test on at least one physical Android device and one emulator.
+- [x] Production AdMob IDs in `lib/src/ad_service.dart` and `android/app/src/main/AndroidManifest.xml`
+- [x] Create upload keystore (`tool/setup_signing.ps1`) and `android/key.properties`
+- [x] Build Android App Bundle: `.\tool\build_release.ps1`
+- [ ] Enable Play App Signing on first upload
+- [ ] Keep upload keystore and passwords out of the repository
+- [x] Test on physical Android device
 
 ## Store Listing
 
-- App name: Fusion Stack.
-- Upload 512x512 icon.
-- Add phone screenshots from real gameplay.
-- Add short and full description.
-- Add support email.
+- [ ] App name: Fusion Stack
+- [x] Upload 512×512 icon (`store-assets/app-icon-512.png`)
+- [x] Upload feature graphic 1024×500 (`store-assets/feature-graphic.png`)
+- [ ] Add 4+ phone screenshots from real gameplay
+- [ ] Paste short and full description from `store-assets/store-listing.md` (PL + EN)
+- [ ] Set support email in Play Console
 
 ## Ads and Privacy
 
-- Mark the app as containing ads.
-- Link a hosted privacy policy URL based on `PRIVACY_POLICY.md`.
-- Complete Data Safety for Google Mobile Ads SDK.
-- Disclose local device storage for gameplay progress.
+- [ ] Mark the app as containing ads (AdMob)
+- [ ] Host privacy policy — `docs/index.html` via GitHub Pages
+- [ ] Replace `YOUR_SUPPORT_EMAIL@example.com` in `docs/index.html`
+- [ ] Complete Data Safety using `docs/data-safety-answers.md`
+- [ ] Disclose local device storage for gameplay progress
 
 ## Content Rating
 
-- Complete the Play Console content rating questionnaire.
-- Confirm no gambling, no real-money purchases, and no user-generated content.
+- [ ] Complete content rating questionnaire using `docs/content-rating-notes.md`
+- [ ] Confirm no gambling, no real-money purchases, no user-generated content
+
+## AdMob
+
+- [x] App created in AdMob (`com.patryk.fusionstack`)
+- [x] Rewarded and interstitial ad units created
+- [ ] Link AdMob app to Play Console (Linked services)
 
 ## Internal Testing
 
-- Upload the first AAB to an internal testing track.
-- Verify install, launch, drop/merge loop, upgrades, offline coins, rewarded ad flows, and game over screen.
-- Check Android vitals and pre-launch report before production rollout.
+- [ ] Upload first AAB to internal testing track
+- [ ] Verify install, launch, drop/merge loop, upgrades, offline coins
+- [ ] Verify rewarded ad flows and game over interstitial
+- [ ] Check pre-launch report before production rollout
+
+## Full guide
+
+See `RELEASE_GUIDE.md` for step-by-step instructions.

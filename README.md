@@ -9,7 +9,7 @@ Endless drop-and-merge arcade game for Android. Blocks fall with numbers — mov
 - 8 permanent meta-upgrades.
 - Achievement badges with coin rewards.
 - Offline coin earnings (8h base cap, extendable).
-- AdMob: banner, rewarded (undo / remove row / 2× coins / 2× score), interstitial after game over.
+- AdMob: rewarded (undo / remove row / 2× coins), interstitial after game over.
 - Local save via `shared_preferences`.
 
 ## Setup
@@ -18,9 +18,33 @@ Endless drop-and-merge arcade game for Android. Blocks fall with numbers — mov
 flutter pub get
 flutter test
 flutter analyze
-flutter build appbundle
 ```
 
-Uses Google AdMob **test** IDs. Replace them in `lib/src/ad_service.dart` and `android/app/src/main/AndroidManifest.xml` before release.
+## Release build (Google Play)
 
-See `PRIVACY_POLICY.md` and `PLAY_CONSOLE_CHECKLIST.md` for Play Store prep.
+1. Create upload keystore and `android/key.properties` — see `android/key.properties.example`
+2. Build App Bundle:
+
+```powershell
+.\tool\build_release.ps1
+```
+
+3. Upload `build/app/outputs/bundle/release/app-release.aab` to Play Console
+
+Full instructions: **`RELEASE_GUIDE.md`**
+
+## Play Store assets
+
+| File | Purpose |
+|------|---------|
+| `RELEASE_GUIDE.md` | Step-by-step Play Console guide |
+| `PLAY_CONSOLE_CHECKLIST.md` | Quick checklist |
+| `store-assets/store-listing.md` | Store descriptions (PL + EN) |
+| `store-assets/README.md` | Screenshots and graphics specs |
+| `docs/index.html` | Privacy policy for GitHub Pages |
+| `docs/data-safety-answers.md` | Data Safety form answers |
+| `docs/content-rating-notes.md` | Content rating questionnaire |
+
+## AdMob
+
+Production ad units are configured in `lib/src/ad_service.dart` and `android/app/src/main/AndroidManifest.xml`.

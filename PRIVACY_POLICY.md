@@ -30,8 +30,6 @@ The game is intended for a general casual audience. If you target children or fa
 
 ## Contact
 
-Developer contact email: replace-with-your-support-email@example.com
+Developer contact email: YOUR_SUPPORT_EMAIL@example.com
 
-## Hosting Requirement
-
-Google Play requires a public privacy policy URL. Host this document as an HTML page, not only as a local markdown file, before production submission.
+Replace before publishing. Hosted version: `docs/index.html` (GitHub Pages).
