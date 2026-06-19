@@ -28,13 +28,13 @@ Zamień `YOUR_SUPPORT_EMAIL@example.com` na swój e-mail w:
 Repo nie ma jeszcze zdalnego GitHub. Wykonaj:
 
 ```powershell
-git remote add origin https://github.com/TWOJ_USER/gramob2.git
+git remote add origin https://github.com/Piszczat2222/gramob2.git
 git push -u origin master
 ```
 
 Potem na GitHubie: **Settings → Pages → Source: master, folder `/docs`**.
 
-URL polityki: `https://TWOJ_USER.github.io/gramob2/`
+URL polityki: `https://piszczat2222.github.io/gramob2/`
 
 ---
 
